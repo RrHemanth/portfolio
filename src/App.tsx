@@ -165,89 +165,31 @@ function RagVisual() {
   );
 }
 
-const clusterData = [
-  [74, 68, "a"], [89, 78, "a"], [105, 61, "a"], [115, 84, "a"],
-  [94, 100, "a"], [127, 69, "a"], [80, 91, "a"],
-
-  [213, 122, "b"], [229, 110, "b"], [246, 129, "b"],
-  [260, 105, "b"], [237, 144, "b"], [276, 127, "b"],
-
-  [338, 62, "c"], [355, 76, "c"], [370, 54, "c"],
-  [386, 83, "c"], [361, 98, "c"], [402, 67, "c"],
-
-  [420, 154, "d"], [442, 138, "d"], [458, 165, "d"],
-  [475, 145, "d"], [447, 181, "d"], [493, 160, "d"],
-];
-
-function ClusterVisual() {
+function RecsysVisual() {
   return (
-    <div className="cluster-visual">
-      <svg viewBox="0 0 560 230">
-        <line x1="45" y1="190" x2="525" y2="190" />
-        <line x1="45" y1="30" x2="45" y2="190" />
+    <div className="rag-visual">
+      <div className="rag-main">
+        {["User History", "ALS + Popular", "LightGBM Rerank", "Top 10"].map(
+          (item, index) => (
+            <div className="rag-piece" key={item}>
+              <div>{item}</div>
+              {index < 3 && <span>→</span>}
+            </div>
+          )
+        )}
+      </div>
 
-        {[1, 2, 3, 4].map((i) => (
-          <line
-            key={i}
-            x1="45"
-            y1={30 + i * 32}
-            x2="525"
-            y2={30 + i * 32}
-            className="grid-line"
-          />
-        ))}
-
-        {clusterData.map(([x, y, c], i) => (
-          <circle
-            key={i}
-            cx={x}
-            cy={y}
-            r="6"
-            className={`cluster-${c}`}
-          />
-        ))}
-      </svg>
-
-      <div className="cluster-legend">
-        <span><i className="ca" /> Segment 1</span>
-        <span><i className="cb" /> Segment 2</span>
-        <span><i className="cc" /> Segment 3</span>
-        <span><i className="cd" /> Segment 4</span>
+      <div className="rag-loop">
+        <span>Serve</span>
+        <b>→</b>
+        <span>Drift Monitor</span>
+        <b>→</b>
+        <span>Retrain</span>
+        <b>↗</b>
       </div>
     </div>
   );
 }
-
-function TumorVisual() {
-  return (
-    <div className="tumor-visual">
-      <div className="tumor-side benign-side">
-        <div className="cell-field">
-          {Array.from({ length: 14 }).map((_, i) => <i key={i} />)}
-        </div>
-        <strong>BENIGN</strong>
-        <span>Class 0</span>
-      </div>
-
-      <div className="classifier">
-        <span>ML</span>
-        <small>CLASSIFIER</small>
-      </div>
-
-      <div className="tumor-side malignant-side">
-        <div className="cell-field">
-          {Array.from({ length: 14 }).map((_, i) => <i key={i} />)}
-        </div>
-        <strong>MALIGNANT</strong>
-        <span>Class 1</span>
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* DATA                                                                         */
-/* -------------------------------------------------------------------------- */
 
 const experiences = [
   {
@@ -258,19 +200,21 @@ const experiences = [
     logo: "/assets/telus-logo.png",
     logoClass: "telus",
     bullets: [
-      "Developed a synthetic data generation pipeline using CycleGAN and Stable Diffusion for image-to-image translation, generating photorealistic weather variants that supported domain adaptation and improved the robustness of downstream autonomous vehicle perception models.",
-      "Engineered the migration of a legacy computer vision pipeline from AWS EC2 to an event-driven AWS Lambda architecture, eliminating idle compute time and reducing infrastructure overhead by $60,000 annually.",
-      "Built a fault-tolerant serverless framework using multiprocessing and thread pools to accelerate CPU-heavy ML workloads, integrating Amazon CloudWatch and isolation boundaries to prevent pipeline failures.",
+      "Built a synthetic data generation pipeline using CycleGAN and Stable Diffusion XL (SDXL) for domain adaptation of driving-perception models, using mixed precision and ONNX Runtime to reduce inference memory by 40% and latency by 30%.",
+      "Reduced infrastructure costs by approximately $60,000 per year by migrating a legacy computer vision pipeline from always-on AWS EC2 to a scheduled AWS Lambda architecture, eliminating idle compute.",
+      "Within the migrated pipeline, built fault-tolerant job processing to accelerate CPU-heavy ML workloads using Python multiprocessing and thread pools, with execution locking, per-job failure isolation and Amazon CloudWatch logging.",
+      "Reduced export turnaround time by 84% by building an event-driven AWS Lambda pipeline that automated client JSON/XML dataset exports, giving clients self-service delivery and removing manual script runs.",
+      "Cut manual annotation effort by 80–90% on multi-frame LiDAR sequences by labeling one merged keyframe per sequence and propagating semantic segmentation labels to all frames with KD-tree nearest-neighbor search.",
     ],
     tags: [
       "Python",
-      "Computer Vision",
+      "Stable Diffusion XL",
       "CycleGAN",
-      "Stable Diffusion",
-      "AWS",
-      "Lambda",
+      "ONNX Runtime",
+      "AWS Lambda",
       "EC2",
       "CloudWatch",
+      "LiDAR",
     ],
   },
   {
@@ -281,11 +225,10 @@ const experiences = [
     logo: "/assets/telus-logo.png",
     logoClass: "telus",
     bullets: [
-      "Fine-tuned a MarianMT Transformer via LoRA on a 100K-sentence English-Nordic parallel corpus, optimizing domain-specific machine translation for low-resource Nordic languages.",
-      "Evaluated translation quality using the COMET metric, delivering a 15% accuracy gain that measurably reduced downstream manual post-editing efforts.",
-      "Developed a data-pruning pipeline using DINOv2 embeddings and cosine similarity to strip out redundant images, cutting dataset volume by 70% while preserving 90% of the original semantic coverage.",
+      "Improved COMET score by 15% over the baseline on domain-specific, low-resource English–Nordic machine translation by fine-tuning a Hugging Face MarianMT Transformer with LoRA on a 100K-sentence parallel corpus.",
+      "Reduced dataset volume by 70% while preserving 90% of semantic coverage by building a data-pruning pipeline that removes near-duplicate images using DINOv2 embeddings and cosine similarity.",
     ],
-    tags: ["Transformers", "LoRA", "MarianMT", "DINOv2", "COMET"],
+    tags: ["Hugging Face", "LoRA", "MarianMT", "DINOv2", "COMET"],
   },
   {
     date: "May 2022 — Jul 2022",
@@ -295,7 +238,7 @@ const experiences = [
     logo: "/assets/mceme-logo.png",
     logoClass: "mceme",
     bullets: [
-      "Fine-tuned a pretrained YOLOv5 model to classify drones from birds using an annotated 1,500-image aerial dataset and image augmentation techniques, achieving 87.2% mAP@0.5.",
+      "Reached 87.2% mAP@0.5 by fine-tuning a pretrained YOLOv5 model to classify drones from birds on an annotated 1,500-image aerial dataset, using image augmentation.",
     ],
     tags: ["YOLOv5", "Computer Vision", "Deep Learning"],
   },
@@ -303,49 +246,85 @@ const experiences = [
 
 const projects = [
   {
-  title: "Video Anonymization Pipeline",
-  category: "Computer Vision · Deep Learning",
-  description:
-    "Automatically detects and anonymizes faces and license plates in video while maintaining temporal consistency across frames.",
-  tags: ["YOLOv11", "BoT-SORT", "CUDA", "Apple Silicon / MPS"],
-  github: "https://github.com/RrHemanth/video-anonymization-system",
-  visual: (
-    <img
-      src="/assets/video-anonymization.png"
-      alt="Video anonymization showing detections before processing and blurred faces and license plates after anonymization"
-      className="project-image"
-    />
-  ),
-},
+    title: "BrandCast",
+    category: "Multimodal Agents · Generative AI",
+    description:
+      "Turns any brand's website into a finished 15-second TV ad, grounded in facts from the brand's own site.",
+    bullets: [
+      "Built a multi-agent LangGraph pipeline (Playwright crawl, structured extraction, knowledge graph, hybrid retrieval, Copywriter–Critic loop, Piper TTS, ffmpeg render) that produces a 15-second CTV ad from a brand URL in under 3 minutes for ~$0.03.",
+      "Grounded scripts in a Neo4j knowledge graph and BM25 + bge-small hybrid retrieval with Reciprocal Rank Fusion (recall@3 0.69 to 0.78), cutting unsupported claims from 13% to 1% and raising brief coverage from 27% to 84% over an ungrounded baseline.",
+      "Designed a CLIP-to-Claude-vision image funnel that sends only 21% of 1,632 images to the VLM while raising usable-image recall from 83% to 93%; multimodal extraction (page text + screenshot) lifted product recall from 0.29 to 0.82.",
+    ],
+    tags: ["LangGraph", "MCP", "Claude API", "Hybrid RAG", "Neo4j", "CLIP", "FastAPI", "Docker"],
+    github: "https://github.com/RrHemanth/brand-ad-agents",
+    visual: (
+      <video
+        src="/assets/brandcast.mp4"
+        poster="/assets/brandcast-poster.jpg"
+        className="project-image"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        ref={(el) => {
+          // React doesn't always set the muted attribute, which blocks autoplay
+          if (el) {
+            el.muted = true;
+            el.play().catch(() => {});
+          }
+        }}
+        aria-label="A 15-second Krispy Kreme ad generated by BrandCast"
+      />
+    ),
+  },
+  {
+    title: "MovieLens 25M Recommender",
+    category: "Recommender Systems · ML Systems",
+    description:
+      "A two-stage recommender on 25M ratings, taken from raw data to a monitored service.",
+    bullets: [
+      "Built a two-stage recommender where ALS matrix factorization (PySpark) and recent popularity generate ~150 candidates per user and a LightGBM re-ranker picks the top 10, improving NDCG@10 by 49% over popularity and 13% over ALS alone on a held-out 2019 test year.",
+      "Handled cold start by folding new users into the ALS taste space from 5 ratings without retraining, lifting NDCG@10 by 7% with ~100× more catalog coverage; all gains significant under paired bootstrap and sign-flip tests (p < 0.001).",
+      "Served the model through a FastAPI service in Docker (192 MB image) with MLflow tracking, PSI/KS drift monitoring, a drift-triggered GitHub Actions retraining workflow and 79 automated tests.",
+    ],
+    tags: ["PySpark ALS", "LightGBM", "MLflow", "FastAPI", "Docker", "GitHub Actions"],
+    github: "https://github.com/RrHemanth/movielens-recsys",
+    visual: <RecsysVisual />,
+  },
   {
     title: "Self-Improving RAG Agent",
     category: "NLP · Generative AI",
     description:
-      "An AI question-answering system that learns from retrieval mistakes and adapts how it searches for information to produce better answers over time.",
-    tags: ["RAG", "BM25", "FAISS", "LangChain", "LLMs"],
+      "A question-answering agent that learns from its retrieval mistakes and adapts how it searches.",
+    bullets: [
+      "Improved Mean Reciprocal Rank (MRR) by 16% over dense-only RAG on 64 held-out queries by building an adaptive agent with LangChain that combines dense embeddings, BM25 hybrid search, query rewriting and cross-encoder reranking.",
+      "Matched exhaustive strategy-search quality with 22% fewer strategy attempts and 30% lower latency by routing each query to a retrieval strategy chosen from past outcomes stored in experience memory.",
+      "Automated retrieval-failure diagnosis with an LLM-as-a-judge evaluation loop that scores retrieval relevance and answer faithfulness as structured JSON outputs.",
+    ],
+    tags: ["LangChain", "BM25", "FAISS", "Cross-Encoder Reranking", "LLM-as-a-Judge"],
     github: "https://github.com/RrHemanth/self-improving-rag",
     visual: <RagVisual />,
   },
   {
-    title: "Credit Card Customer Segmentation",
-    category: "Data Mining · Unsupervised Learning",
+    title: "Video Anonymization Pipeline",
+    category: "Computer Vision · Deep Learning",
     description:
-  "Used unsupervised clustering algorithms to uncover groups of customers with similar spending behavior, including PCA for dimensionality reduction, turning a large customer dataset into clearer and more meaningful segments.",
-    tags: [
-  "Unsupervised Learning",
-  "Clustering",
-  "PCA",
-  "Data Mining",
-],
-    visual: <ClusterVisual />,
-  },
-  {
-    title: "Tumor Classification",
-    category: "Machine Learning · Statistical Modeling",
-    description:
-  "Built tumor classification models using classical machine learning algorithms including LDA, Logistic Regression, and Perceptron to distinguish between benign and malignant tumors.",
-    tags: ["Machine Learning", "Statistical Modeling", "Binary Classification"],
-    visual: <TumorVisual />,
+      "Detects, tracks and blurs faces and license plates in video, consistently across frames.",
+    bullets: [
+      "Built a privacy-focused pipeline that detects, tracks and blurs faces and license plates using two YOLO detectors and BoT-SORT, with gap interpolation, box smoothing and an optional audit log of applied blur regions.",
+      "Achieved 97.9% mean blur coverage across 601 labeled license plates and 100% plate detection recall (IoU 0.5, 120 sampled instances) on the public FANVID dataset.",
+      "Achieved 5.5× faster inference than CPU by benchmarking PyTorch (Apple MPS), ONNX Runtime and Core ML on an Apple M3 Pro, then served the model through an async FastAPI service with job tracking and a frontend browser demo for end-to-end user interaction.",
+    ],
+    tags: ["YOLOv11", "BoT-SORT", "ONNX Runtime", "Core ML", "FastAPI"],
+    github: "https://github.com/RrHemanth/video-anonymization-system",
+    visual: (
+      <img
+        src="/assets/video-anonymization.png"
+        alt="Video anonymization showing detections before processing and blurred faces and license plates after anonymization"
+        className="project-image"
+      />
+    ),
   },
 ];
 
@@ -359,6 +338,8 @@ const skillGroups = [
       ["Hugging Face", "https://huggingface.co/front/assets/huggingface_logo-noborder.svg"],
       ["Transformers", "https://huggingface.co/front/assets/huggingface_logo-noborder.svg"],
       ["LangChain", simple("langchain")],
+      ["LangGraph", simple("langchain")],
+      ["MCP", simple("anthropic")],
     ],
   },
   {
@@ -369,6 +350,7 @@ const skillGroups = [
       ["MLflow", simple("mlflow")],
       ["AWS", "/assets/aws-logo.png"],
       ["Azure", devicon("azure/azure-original.svg")],
+      ["Neo4j", devicon("neo4j/neo4j-original.svg")],
       ["Apache Kafka", devicon("apachekafka/apachekafka-original.svg")],
       ["Docker", devicon("docker/docker-original.svg")],
       ["FastAPI", devicon("fastapi/fastapi-original.svg")],
@@ -450,8 +432,7 @@ export default function App() {
             </h1>
 
             <h2>
-              I build machine learning systems across computer vision,
-              NLP, and generative AI.
+              I build LLM systems and production ML pipelines.
             </h2>
 
             <p className="lead">
@@ -500,21 +481,26 @@ export default function App() {
             <h2>Building ML systems end-to-end.</h2>
 
             <p>
-              I’m a machine learning engineer currently pursuing an M.S.
-              in Applied Machine Learning at the University of Maryland.
+              I am a Master's student in Applied Machine Learning at the
+              University of Maryland. My current focus is on LLM systems,
+              specifically retrieval-augmented generation, multi-agent
+              pipelines, and multimodal models.
             </p>
 
             <p>
-              My work has primarily been across computer vision, NLP, and
-              generative AI. I’ve worked on projects involving synthetic
-              data generation, image understanding, machine translation,
-              retrieval systems, and ML infrastructure.
+              Before my Master's, I spent about three years at TELUS Digital
+              building machine learning systems, mostly for autonomous driving
+              data. My experience spans computer vision, NLP, and generative
+              AI. I have worked on synthetic data generation with diffusion
+              models, machine translation, and LiDAR data pipelines. This gave
+              me a solid understanding of what it takes to move a model from
+              an experiment to a reliable production system.
             </p>
 
             <p>
-              I enjoy working across different parts of an ML system,
-              from preparing data and training models to building the
-              pipelines and infrastructure around them.
+              I finished my undergrad at BITS Pilani in Mechanical
+              Engineering. I enjoy working across the entire ML lifecycle,
+              from data and modeling to evaluation and deployment.
             </p>
 
             <a className="outline-btn" href="/resume.pdf" target="_blank">
@@ -535,6 +521,7 @@ export default function App() {
                   <strong>M.S. Applied Machine Learning</strong>
                   <span>University of Maryland</span>
                   <small>Aug 2026 — May 2028 (Expected)</small>
+                  <small>GPA: 4.0/4.0</small>
                 </div>
               </div>
 
@@ -546,7 +533,8 @@ export default function App() {
                 <div>
                   <strong>B.E. Mechanical Engineering</strong>
                   <span>BITS Pilani, Hyderabad Campus</span>
-                  <small>Aug 2020 — May 2024 · CGPA 8.31/10</small>
+                  <small>Aug 2020 — May 2024</small>
+                  <small>CGPA: 8.31/10</small>
                 </div>
               </div>
             </article>
@@ -568,8 +556,8 @@ export default function App() {
               <h3>Current Focus</h3>
 
               <ul className="focus">
+                <li>LLM Agents & RAG</li>
                 <li>Vision-Language Models</li>
-                <li>Cross-Modal Representation Learning</li>
                 <li>Multimodal ML</li>
               </ul>
             </article>
@@ -663,6 +651,12 @@ export default function App() {
 
                   <p>{project.description}</p>
 
+                  <ul>
+                    {project.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+
                   <div className="tags">
                     {project.tags.map((tag) => (
                       <span key={tag}>{tag}</span>
@@ -751,14 +745,6 @@ export default function App() {
                 </span>
               </a>
 
-              <a href="tel:+13013097595">
-                <b>☎</b>
-                <span>
-                  <small>Phone</small>
-                  +1 301-309-7595
-                </span>
-              </a>
-
               <div>
                 <b>⌖</b>
                 <span>
@@ -779,8 +765,8 @@ export default function App() {
 
             <pre>
               <span>$</span> current_focus{"\n"}
+              <b>→</b> LLM Agents & RAG{"\n"}
               <b>→</b> Vision-Language Models{"\n"}
-              <b>→</b> Cross-Modal Representation Learning{"\n"}
               <b>→</b> Multimodal ML{"\n\n"}
               <span>$</span> status{"\n"}
               <b>→</b> building, learning, shipping_
